@@ -1,0 +1,108 @@
+{
+  "data_dir": "data",
+  "index_dir": "artifacts/index_official_v3",
+  "state_dir": "artifacts/state_v3",
+  "seed_chunks": 10,
+  "max_chunks": 10,
+  "providers": {
+    "local": {
+      "label": "Llama 3 8B",
+      "base_url": "http://127.0.0.1:19894/v1",
+      "model": "llama3:8b",
+      "api_key_env": "",
+      "max_tokens": 1024,
+      "temperature": 0.75,
+      "extra_body": {
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "input_per_million": 0,
+      "output_per_million": 0,
+      "currency": "CNY",
+      "enabled": true
+    },
+    "astra": {
+      "label": "GPT-6 Astra",
+      "base_url": "https://blackaicoding.com/v1",
+      "model": "gpt-6-astra",
+      "api_key_env": "MOVIEQA_BLACKAI_KEY",
+      "max_tokens": 8192,
+      "extra_body": {
+        "reasoning_effort": "xhigh"
+      },
+      "input_per_million": null,
+      "output_per_million": null,
+      "currency": "USD",
+      "enabled": true,
+      "token_limit_parameter": "max_completion_tokens",
+      "force_ipv4": true
+    },
+    "kimi": {
+      "label": "Kimi K3.1 Pro",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "model": "kimi-k3.1-pro",
+      "api_key_env": "DASHSCOPE_API_KEY",
+      "max_tokens": 4096,
+      "extra_body": {
+        "enable_thinking": true
+      },
+      "input_per_million": 13,
+      "output_per_million": 68,
+      "currency": "CNY",
+      "enabled": true,
+      "token_limit_parameter": "max_completion_tokens",
+      "force_ipv4": true
+    },
+    "qwen": {
+      "label": "Qwen3.8-Max",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "model": "qwen3.8-max",
+      "api_key_env": "DASHSCOPE_API_KEY",
+      "max_tokens": 4096,
+      "extra_body": {
+        "enable_thinking": true,
+        "thinking_budget": 2048,
+        "parallel_tool_calls": false
+      },
+      "input_per_million": 12,
+      "output_per_million": 36,
+      "currency": "CNY",
+      "enabled": true,
+      "token_limit_parameter": "max_completion_tokens",
+      "force_ipv4": true
+    }
+  },
+  "roles": {
+    "planner": "kimi",
+    "answerer": "local",
+    "verifier": "astra"
+  },
+  "authorization": {
+    "enabled": false,
+    "max_calls": 0,
+    "allowed_providers": [],
+    "expires_utc": null,
+    "purpose": "Await explicit approval of the run plan",
+    "resolved_v4_explicit_approval": false
+  },
+  "encoder_url": null,
+  "interactive_json_mode_providers": [
+    "local",
+    "qwen"
+  ],
+  "official_backend": true,
+  "protocol": "movieqa-official-resolved-v4",
+  "official_vendor": "vendor/KG2RAG",
+  "stop_file": "artifacts/state/STOP",
+  "ollama_url": "http://127.0.0.1:19894",
+  "reranker_dir": "models/bge-reranker-large",
+  "llama_tokenizer_dir": "models/llama3-tokenizer",
+  "embed_tokenizer_dir": "models/mxbai-tokenizer",
+  "llama_context_window": 8192,
+  "generation_seed": 20261210,
+  "graph_max_tokens": 4096,
+  "max_revisions": 3,
+  "max_answer_reading_calls": 8,
+  "revision_feedback_tokens": 512
+}

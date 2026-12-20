@@ -1,0 +1,16 @@
+config.json
+config_web_final.json
+.env
+private/
+data/
+artifacts/
+models/
+runtime/
+logs/
+venv/
+__pycache__/
+*.pyc
+*.sqlite3*
+access_code
+*.pem
+github_deploy_*

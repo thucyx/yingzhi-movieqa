@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>映知 MovieQA Studio</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/"><span class="brand-icon">M</span><span>映知<small>MOVIEQA STUDIO</small></span></a>
+  <button id="new-chat" class="primary">＋ 新建对话</button>
+  <div class="section-label">最近对话</div><nav id="chats" aria-label="对话列表"></nav>
+  <div class="sidebar-bottom"><span class="status-dot"></span><span id="corpus-status">连接知识库…</span><small>知识工程 · 电影专业领域问答</small></div>
+</aside>
+<main>
+  <header><div><span class="eyebrow">EVIDENCE FIRST</span><h1>读懂剧情，衔接每次追问。</h1></div><div class="header-actions"><span id="mode-badge">KG²RAG + Agent</span><button id="rename-chat" class="icon-button" title="重命名对话">重命名</button><button id="delete-chat" class="icon-button" title="删除当前对话">删除</button></div></header>
+  <section class="controls" aria-label="问答设置">
+    <label class="film-picker">当前电影<select id="movie"></select></label>
+    <label>工作模式<select id="method"><option value="agent">Agent 协作问答</option><option value="agent_no_rewrite">Agent · 不改写查询</option><option value="kg2rag">KG²RAG 图增强</option><option value="hybrid_rag">初检 RAG</option><option value="full_context">原文直接问答</option><option value="closed_book">闭卷问答 · 不提供剧情</option><option value="retrieve_only">仅检索 · 零模型调用</option></select></label>
+    <button id="roles-toggle" class="settings-button" aria-expanded="false">模型分工 <span>⌄</span></button>
+  </section>
+  <section class="role-panel" id="role-panel" hidden><label>查询规划<select id="planner"></select><small>理解上下文、改写查询</small></label><label>证据作答<select id="answerer"></select><small>阅读原文、生成带引用的回答</small></label><label>证据核验<select id="verifier"></select><small>检查支持关系、最多修订三次</small></label></section>
+  <div id="notice" class="notice" hidden role="status"></div>
+  <section class="conversation" id="conversation" aria-live="polite">
+    <div class="welcome" id="welcome"><span class="film-mark">✦</span><h2>从一个电影问题开始</h2><p>查找人物、梳理事件，或追问角色的动机。<br>右侧可查看检索证据、模型分工与用量。</p><div class="suggestions"><button data-question="What motivates the protagonist's main decision in this film?">主角为什么作出这个决定？ ↗</button><button data-question="Summarize the central conflict using evidence from the plot.">这部电影的核心冲突是什么？ ↗</button></div></div>
+  </section>
+  <form id="composer"><label for="question" class="sr-only">电影问题</label><textarea id="question" rows="2" placeholder="询问这部电影，或继续追问上文…"></textarea><div class="composer-footer"><span id="composer-hint">Enter 发送 · Shift + Enter 换行</span><button type="submit" id="send">发送 ↑</button></div></form>
+  <footer>回答可能存在错误，请结合引用原文核对。模型核验不等同于标准答案评分。</footer>
+</main>
+<aside class="inspector"><div class="inspector-title"><h2>证据与过程</h2><span id="evidence-count">0 条证据</span></div><div class="inspector-tabs"><button class="active" data-tab="evidence">原文证据</button><button data-tab="workflow">工作流程</button><button data-tab="metrics">运行指标</button></div><section id="evidence-tab" class="tab-content"><div class="empty-state">发送问题后，引用的剧情片段会显示在这里。</div></section><section id="workflow-tab" class="tab-content" hidden></section><section id="metrics-tab" class="tab-content" hidden></section><div class="inspector-note">同一电影内检索 · 原文可追溯<br>标准答案不会进入检索库或模型提示</div></aside>
+<script src="/static/app.js"></script>
+</body></html>
